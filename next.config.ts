@@ -35,7 +35,9 @@ const nextConfig: NextConfig = {
   output: process.env.NEXT_STANDALONE === "1" ? "standalone" : undefined,
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
-    formats: ["image/avif", "image/webp"],
+    // WebP only. AVIF files are a little smaller, but encoding them takes several times the memory and CPU,
+    // which the shop's small server does not have.
+    formats: ["image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   // Puts the stylesheet in the HTML so the first paint doesn't wait on a second request.

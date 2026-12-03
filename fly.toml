@@ -2,6 +2,9 @@
 app = "jef-carey"
 primary_region = "sin"   # Singapore, closest to Cebu
 
+# The machine has 512 MB. Swap turns a memory spike into a brief slowdown instead of a freeze or a kill.
+swap_size_mb = 512
+
 [build]
 
 [http_service]

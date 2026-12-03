@@ -13,11 +13,14 @@ RUN npm run build && rm -rf .next/standalone/data
 
 FROM node:24-slim
 WORKDIR /app
+# MALLOC_ARENA_MAX=2: without it glibc keeps one memory pool per thread and never returns what photo resizing
+# (sharp) used, so the server grew until the machine ran out of memory.
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0 \
     TZ=Asia/Manila \
+    MALLOC_ARENA_MAX=2 \
     DB_PATH=/data/store.db
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
