@@ -29,7 +29,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      // The font files never change under the same name, so browsers may keep them for a year.
+      { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
   },
   // The Docker image runs the standalone server; local builds stay as they are.
   output: process.env.NEXT_STANDALONE === "1" ? "standalone" : undefined,
